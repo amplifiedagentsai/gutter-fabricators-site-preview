@@ -162,14 +162,31 @@
   var daysEl = document.getElementById("wx-days");
   var noteEl = document.getElementById("wx-note");
 
-  function weatherIcon(text) {
+  function weatherKind(text) {
     var t = (text || "").toLowerCase();
-    if (t.indexOf("snow") !== -1 || t.indexOf("sleet") !== -1 || t.indexOf("ice") !== -1) return "❄️";
-    if (t.indexOf("thunder") !== -1) return "⛈️";
-    if (t.indexOf("rain") !== -1 || t.indexOf("shower") !== -1) return "🌧️";
-    if (t.indexOf("fog") !== -1) return "🌫️";
-    if (t.indexOf("cloud") !== -1 || t.indexOf("overcast") !== -1) return "⛅";
-    return "☀️";
+    if (t.indexOf("snow") !== -1 || t.indexOf("sleet") !== -1 || t.indexOf("ice") !== -1 || t.indexOf("flurr") !== -1) return "snow";
+    if (t.indexOf("thunder") !== -1 || t.indexOf("storm") !== -1) return "storm";
+    if (t.indexOf("rain") !== -1 || t.indexOf("shower") !== -1 || t.indexOf("drizzle") !== -1) return "rain";
+    if (t.indexOf("fog") !== -1 || t.indexOf("haze") !== -1 || t.indexOf("mist") !== -1) return "fog";
+    if (t.indexOf("partly") !== -1 || t.indexOf("mostly sunny") !== -1 || t.indexOf("mostly clear") !== -1) return "partly";
+    if (t.indexOf("cloud") !== -1 || t.indexOf("overcast") !== -1) return "cloud";
+    return "sun";
+  }
+
+  function weatherIcon(text) {
+    var kind = weatherKind(text);
+    var sun = '<circle cx="12" cy="12" r="4.2" fill="#f0b429"/><g stroke="#f0b429" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></g>';
+    var cloud = '<path d="M7.2 18.2h9.1a3.6 3.6 0 0 0 .4-7.2 5.1 5.1 0 0 0-9.7-1.3A3.7 3.7 0 0 0 7.2 18.2z" fill="#8aa0bd" stroke="#5d7394" stroke-width="1.2" stroke-linejoin="round"/>';
+    var body = {
+      sun: sun,
+      partly: '<circle cx="9" cy="9" r="3.3" fill="#f0b429"/><g stroke="#f0b429" stroke-width="1.6" stroke-linecap="round"><path d="M9 2.8v1.7M3.2 9h1.7M4.8 4.8l1.2 1.2M13.2 4.8l-1.2 1.2"/></g><path d="M8.4 19h8.4a3.3 3.3 0 0 0 .3-6.6 4.7 4.7 0 0 0-8.9-1.1A3.4 3.4 0 0 0 8.4 19z" fill="#d5deea" stroke="#5d7394" stroke-width="1.2" stroke-linejoin="round"/>',
+      cloud: cloud,
+      fog: '<path d="M7.4 13.2h8.8a3.3 3.3 0 0 0 .3-6.6 4.8 4.8 0 0 0-9.1-1.1A3.4 3.4 0 0 0 7.4 13.2z" fill="#c5d0df" stroke="#6d819c" stroke-width="1.2" stroke-linejoin="round"/><g stroke="#6d819c" stroke-width="1.7" stroke-linecap="round"><path d="M5 16.4h14M7 19.4h10"/></g>',
+      rain: cloud + '<g stroke="#2f6fb8" stroke-width="1.7" stroke-linecap="round"><path d="M9 19.4l-1 2.2M12.4 19.4l-1 2.2M15.8 19.4l-1 2.2"/></g>',
+      storm: cloud + '<path d="M12.6 17.6l-2.4 3.3h2.1l-1 2.6 3.4-4.1h-2.2l1.1-1.8z" fill="#f0b429" stroke="#c48a12" stroke-width="0.6" stroke-linejoin="round"/>',
+      snow: cloud + '<g fill="#4f7fb5"><circle cx="9" cy="20.4" r="1"/><circle cx="12.3" cy="21.2" r="1"/><circle cx="15.6" cy="20.4" r="1"/></g>'
+    };
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (body[kind] || body.sun) + '</svg>';
   }
 
   function gutterNote(period) {
@@ -208,7 +225,7 @@
         var current = periods[0];
         if (tempEl) tempEl.textContent = current.temperature + "°" + (current.temperatureUnit || "F");
         if (descEl) descEl.textContent = current.shortForecast || current.name;
-        if (iconEl) iconEl.textContent = weatherIcon(current.shortForecast);
+        if (iconEl) iconEl.innerHTML = weatherIcon(current.shortForecast);
         if (noteEl) noteEl.textContent = gutterNote(current);
         if (daysEl) {
           var dayPeriods = periods.filter(function (period) { return period.isDaytime; }).slice(0, 3);
@@ -251,4 +268,66 @@
   } else {
     fallbackMemphis("Showing the Memphis, TN forecast.");
   }
+})();
+
+/* Vendasta chat: start closed as a launcher.
+   The cookie is set in each page before the SDK loads. If the panel still opens
+   on its own before the visitor clicks the launcher, close it once. */
+(function () {
+  try {
+    document.cookie = "_webchat_view=false; path=/";
+  } catch (err) {}
+
+  var userOpened = false;
+  var closedAuto = false;
+
+  function iframeEl() {
+    return document.querySelector('iframe[id^="webchat-floating-iframe"]');
+  }
+
+  function frameDoc(iframe) {
+    try { return iframe.contentDocument; } catch (err) { return null; }
+  }
+
+  function bindLauncher(iframe) {
+    var doc = frameDoc(iframe);
+    if (!doc || iframe.__gfChatDoc === doc) return;
+    iframe.__gfChatDoc = doc;
+    function mark(e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('button[aria-label="Toggle web chat widget"], webchat-button')) {
+        userOpened = true;
+      }
+    }
+    doc.addEventListener("pointerdown", mark, true);
+    doc.addEventListener("click", mark, true);
+  }
+
+  function closeIfAutoOpened() {
+    var iframe = iframeEl();
+    if (!iframe) return;
+    bindLauncher(iframe);
+    if (userOpened || closedAuto) return;
+    var doc = frameDoc(iframe);
+    if (!doc) return;
+    var box = doc.querySelector("webchat-box");
+    var close = doc.querySelector("button.close-button");
+    if (!box || !close) return;
+    close.click();
+    closedAuto = true;
+  }
+
+  if (window.MutationObserver) {
+    new MutationObserver(closeIfAutoOpened).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  window.addEventListener("load", function () {
+    closeIfAutoOpened();
+    setTimeout(closeIfAutoOpened, 400);
+    setTimeout(closeIfAutoOpened, 1200);
+  });
+  var tries = 0;
+  var timer = setInterval(function () {
+    closeIfAutoOpened();
+    if (++tries > 40) clearInterval(timer);
+  }, 250);
 })();

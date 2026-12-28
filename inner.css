@@ -505,3 +505,86 @@ a.ip-linkcard:hover { transform: translateY(-3px); }
 /* Long URLs in legal text must wrap on small screens */
 .ip-legal-doc a, .ip-legal-doc p, .ip-card p { overflow-wrap: anywhere; }
 .ip-cards > *, .ip-checks > * { min-width: 0; }
+
+/* FAQ grouped by service */
+.ip-faq-section .faq-intro { margin: 0 0 18px; max-width: 46rem; }
+.faq-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+.faq-jump a {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.28);
+  color: #fff !important;
+  text-decoration: none !important;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.faq-jump a:hover, .faq-jump a:focus-visible {
+  background: #e0b44a;
+  border-color: #e0b44a;
+  color: #072654 !important;
+}
+.faq-groups { display: grid; gap: 18px; }
+.faq-group {
+  background: rgba(255,255,255,0.96);
+  border-radius: 20px;
+  padding: 20px 20px 16px;
+  border-top: 5px solid #e0b44a;
+  box-shadow: 0 16px 36px rgba(0,0,0,0.18);
+  scroll-margin-top: 110px;
+}
+.faq-group-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px 18px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.faq-group-eyebrow {
+  margin: 0 0 4px;
+  color: #9a6a00 !important;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+.faq-group-eyebrow span {
+  display: inline-block;
+  margin-right: 6px;
+  color: #072654;
+}
+.ip-faq-section .faq-group h3 {
+  margin: 0;
+  color: #072654 !important;
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  line-height: 1.05;
+}
+.faq-service-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.faq-service-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #072654;
+  color: #fff !important;
+  text-decoration: none !important;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.faq-service-badge:hover, .faq-service-badge:focus-visible {
+  background: #d0121a;
+}
+.ip-faq-section .faq-group .faq-list { margin-top: 14px; }
+@media (max-width: 700px) {
+  .faq-group { padding: 16px 14px 12px; }
+  .faq-group-head { align-items: flex-start; }
+}
