@@ -819,7 +819,7 @@ html.js:not(.reduce-motion) body.is-ready .hero-points { transition-delay: 0.54s
   display: grid;
   grid-template-columns: minmax(240px, 0.85fr) minmax(320px, 1.15fr);
   gap: 28px;
-  align-items: stretch;
+  align-items: start;
   background: white;
   border-radius: 24px;
   padding: 22px;
@@ -876,12 +876,44 @@ html.js:not(.reduce-motion) body.is-ready .hero-points { transition-delay: 0.54s
   border-radius: 12px;
 }
 .js .county-panel:not(.is-active) { display: none; }
+.county-groups {
+  display: grid;
+  gap: 18px;
+  margin: 8px 0 22px;
+}
+.county-group h3 {
+  margin: 0 0 6px;
+  color: var(--navy-deep);
+  font-size: 1.28rem;
+  line-height: 1.1;
+}
 .county-summary {
   margin: 0 0 14px;
   color: var(--navy-deep);
   font-weight: 700;
   font-size: 1.02rem;
   line-height: 1.4;
+}
+.county-group .county-summary {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+.area-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+.area-note a {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+.area-note a:hover,
+.area-note a:focus-visible {
+  color: var(--red);
 }
 .county-towns {
   list-style: none;
@@ -944,6 +976,8 @@ html.js:not(.reduce-motion) body.is-ready .hero-points { transition-delay: 0.54s
 .county-all-link::after { content: " \2192"; }
 
 .area-map-wrap {
+  position: sticky;
+  top: 96px;
   background: #061833;
   border-radius: 20px;
   overflow: hidden;
@@ -968,7 +1002,7 @@ html.js:not(.reduce-motion) body.is-ready .hero-points { transition-delay: 0.54s
 }
 @media (max-width: 860px) {
   .area-map-layout { grid-template-columns: 1fr; padding: 16px; }
-  .area-map-wrap { min-height: 0; }
+  .area-map-wrap { position: static; min-height: 0; order: -1; }
   .area-city-panel { padding: 6px 2px 4px; }
 }
 @media (max-width: 560px) {
