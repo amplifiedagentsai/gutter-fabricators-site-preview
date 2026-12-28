@@ -1,0 +1,44 @@
+# Gutter Fabricators LLC - legacy URL redirects for the live launch (Netlify)
+# Format: from  to  status. "301!" forces the redirect even when a file exists at the old path
+# (the preview keeps three meta-refresh stub pages for GitHub Pages, which ignores this file).
+# Canonical URL format on the new site: https://www.gutterfabricatorsllc.com/<path>/ (trailing slash).
+
+# Broken "Gutter Installation" link on the old site (404, linked from 63 pages)
+/gutter-fabricators-llc                 /gutter-installation/                                   301!
+/gutter-fabricators-llc/                /gutter-installation/                                   301!
+
+# Old URLs that redirected on the old site (kept as preview stub pages)
+/arlington-gutter-services              /arlington/                                             301!
+/arlington-gutter-services/             /arlington/                                             301!
+/covington-gutter-repair-services       /covington/                                             301!
+/covington-gutter-repair-services/      /covington/                                             301!
+
+# Broken or bad URLs Google still knows about
+/cordova-gutter-services                /cordova/                                               301
+/cordova-gutter-services/               /cordova/                                               301
+/piperton                               /piperton-gutter-services/                              301
+/piperton/                              /piperton-gutter-services/                              301
+/maximize-your-value-with-gutters       /blog/maximize-your-value-with-gutters/                 301
+/maximize-your-value-with-gutters/      /blog/maximize-your-value-with-gutters/                 301
+
+# Redirecting URLs listed in the old sitemap_index.xml / sitemap-pages.xml
+/lakeland-tn                            /lakeland/                                              301
+/lakeland-tn/                           /lakeland/                                              301
+/arlington-tn                           /arlington/                                             301
+/arlington-tn/                          /arlington/                                             301
+/bartlett-gutter-services               /bartlett/                                              301
+/bartlett-gutter-services/              /bartlett/                                              301
+/collierville-gutter-services           /collierville/                                          301
+/collierville-gutter-services/          /collierville/                                          301
+/brighton-tn                            /brighton/                                              301
+/brighton-tn/                           /brighton/                                              301
+/germantown-tennessee                   /germantown/                                            301
+/germantown-tennessee/                  /germantown/                                            301
+/from-cleaning-to-repairing-your-spring-gutter-checklist   /blog/from-cleaning-to-repairing-your-spring-gutter-checklist/   301
+/from-cleaning-to-repairing-your-spring-gutter-checklist/  /blog/from-cleaning-to-repairing-your-spring-gutter-checklist/   301
+/how-to-choose-the-right-gutter-guards-for-your-home       /blog/how-to-choose-the-right-gutter-guards-for-your-home/       301
+/how-to-choose-the-right-gutter-guards-for-your-home/      /blog/how-to-choose-the-right-gutter-guards-for-your-home/       301
+
+# Old duplicate homepage
+/welcome                                /                                                       301
+/welcome/                               /                                                       301
