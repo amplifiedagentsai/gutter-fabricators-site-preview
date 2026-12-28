@@ -1,0 +1,254 @@
+(function () {
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) root.classList.add("reduce-motion");
+
+  var navToggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("site-nav");
+  if (navToggle && nav) {
+    navToggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        nav.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  document.querySelectorAll(".load-item").forEach(function (el, index) {
+    el.style.setProperty("--delay", (index * 90) + "ms");
+  });
+
+  document.querySelectorAll(".service-card, .review-card, .trust-grid article").forEach(function (el, index) {
+    el.style.setProperty("--delay", ((index % 4) * 90) + "ms");
+  });
+
+  function showAllMotionTargets() {
+    document.querySelectorAll(".reveal, .load-item").forEach(function (el) {
+      el.classList.add("in");
+    });
+    document.body.classList.add("is-ready");
+  }
+
+  function animateCount(el) {
+    var target = parseFloat(el.getAttribute("data-count"));
+    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    if (isNaN(target)) return;
+    if (reduceMotion) {
+      el.textContent = target.toFixed(decimals);
+      return;
+    }
+    var start = null;
+    var duration = 1100;
+    function frame(now) {
+      if (!start) start = now;
+      var progress = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = (target * eased).toFixed(decimals);
+      if (progress < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  if (reduceMotion) {
+    showAllMotionTargets();
+  } else {
+    requestAnimationFrame(function () {
+      document.body.classList.add("is-ready");
+    });
+    document.querySelectorAll("[data-count]").forEach(animateCount);
+  }
+
+  var reveals = document.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -6% 0px" });
+    reveals.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) el.classList.add("in");
+      else observer.observe(el);
+    });
+  }
+
+  var progressBar = document.getElementById("scroll-progress-bar");
+  var heroImage = document.querySelector(".hero-media img");
+  var floatPhoto = document.querySelector(".photo-float");
+  var ticking = false;
+
+  function onScroll() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? window.scrollY / max : 0;
+    if (progressBar) progressBar.style.width = (ratio * 100).toFixed(2) + "%";
+    if (!reduceMotion) {
+      if (heroImage) heroImage.style.translate = "0 " + Math.min(window.scrollY * 0.18, 80) + "px";
+      if (floatPhoto) {
+        var rect = floatPhoto.getBoundingClientRect();
+        var offset = (window.innerHeight / 2 - rect.top) * 0.04;
+        floatPhoto.style.translate = "0 " + offset.toFixed(1) + "px";
+      }
+    }
+    ticking = false;
+  }
+
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      requestAnimationFrame(onScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+  onScroll();
+
+  function bindPreviewForm(form) {
+    if (!form) return;
+    var note = form.querySelector(".form-note");
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var name = (form.elements.namedItem("name") || {}).value || "";
+      var email = (form.elements.namedItem("email") || {}).value || "";
+      var phone = (form.elements.namedItem("phone") || {}).value || "";
+      var service = (form.elements.namedItem("service") || {}).value || "";
+      var message = (form.elements.namedItem("message") || {}).value || "";
+      var consent = form.elements.namedItem("consent");
+      if (!name.trim() || !email.trim() || !phone.trim() || !service || (consent && !consent.checked)) {
+        if (note) note.textContent = "Please complete the required fields.";
+        return;
+      }
+      if (note) note.textContent = "Sending your request…";
+      var payload = {
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        service: service,
+        message: message.trim(),
+        _subject: "Gutter Fabricators website request"
+      };
+      fetch("https://formsubmit.co/ajax/smithgutters@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (!res.ok) throw new Error("send failed");
+        return res.json();
+      }).then(function () {
+        if (note) note.textContent = "Thanks. Your request was sent to Gutter Fabricators.";
+        form.reset();
+      }).catch(function () {
+        var body = "Name: " + name.trim() + "\nEmail: " + email.trim() + "\nPhone: " + phone.trim() + "\nService: " + service + (message.trim() ? "\nMessage: " + message.trim() : "");
+        window.location.href = "mailto:smithgutters@gmail.com?subject=" + encodeURIComponent("Gutter Fabricators website request") + "&body=" + encodeURIComponent(body);
+        if (note) note.textContent = "Your email app should open with this request addressed to smithgutters@gmail.com.";
+      });
+    });
+  }
+  bindPreviewForm(document.getElementById("hero-form"));
+  bindPreviewForm(document.getElementById("quote-form"));
+
+  var MEMPHIS = { lat: 35.1495, lon: -90.049, label: "Memphis, TN" };
+  var placeEl = document.getElementById("wx-place");
+  var sourceEl = document.getElementById("wx-source");
+  var tempEl = document.getElementById("wx-temp");
+  var descEl = document.getElementById("wx-desc");
+  var iconEl = document.getElementById("wx-icon");
+  var daysEl = document.getElementById("wx-days");
+  var noteEl = document.getElementById("wx-note");
+
+  function weatherIcon(text) {
+    var t = (text || "").toLowerCase();
+    if (t.indexOf("snow") !== -1 || t.indexOf("sleet") !== -1 || t.indexOf("ice") !== -1) return "❄️";
+    if (t.indexOf("thunder") !== -1) return "⛈️";
+    if (t.indexOf("rain") !== -1 || t.indexOf("shower") !== -1) return "🌧️";
+    if (t.indexOf("fog") !== -1) return "🌫️";
+    if (t.indexOf("cloud") !== -1 || t.indexOf("overcast") !== -1) return "⛅";
+    return "☀️";
+  }
+
+  function gutterNote(period) {
+    var text = ((period && period.shortForecast) || "").toLowerCase();
+    var temp = period && typeof period.temperature === "number" ? period.temperature : null;
+    if (text.indexOf("rain") !== -1 || text.indexOf("shower") !== -1 || text.indexOf("thunder") !== -1) {
+      return "Rain is in the forecast. Clear gutters and downspouts help move water away from the house. Call (901) 590-9851 if you need service.";
+    }
+    if ((temp !== null && temp <= 32) || text.indexOf("freez") !== -1 || text.indexOf("snow") !== -1 || text.indexOf("ice") !== -1) {
+      return "Cold weather can expose sagging gutters and ice backup. Call (901) 590-9851 if something looks wrong.";
+    }
+    return "A dry stretch is a good time to schedule gutter cleaning, repairs, or guards. Call (901) 590-9851.";
+  }
+
+  function showForecast(lat, lon, sourceLabel) {
+    var pointUrl = "https://api.weather.gov/points/" + lat.toFixed(4) + "," + lon.toFixed(4);
+    return fetch(pointUrl, { headers: { Accept: "application/geo+json" } })
+      .then(function (response) {
+        if (!response.ok) throw new Error("points");
+        return response.json();
+      })
+      .then(function (point) {
+        var rel = point.properties && point.properties.relativeLocation && point.properties.relativeLocation.properties;
+        var place = rel && rel.city && rel.state ? rel.city + ", " + rel.state : MEMPHIS.label;
+        if (placeEl) placeEl.textContent = place;
+        if (sourceEl) sourceEl.textContent = sourceLabel;
+        return fetch(point.properties.forecast, { headers: { Accept: "application/geo+json" } });
+      })
+      .then(function (response) {
+        if (!response.ok) throw new Error("forecast");
+        return response.json();
+      })
+      .then(function (forecast) {
+        var periods = (forecast.properties && forecast.properties.periods) || [];
+        if (!periods.length) throw new Error("empty");
+        var current = periods[0];
+        if (tempEl) tempEl.textContent = current.temperature + "°" + (current.temperatureUnit || "F");
+        if (descEl) descEl.textContent = current.shortForecast || current.name;
+        if (iconEl) iconEl.textContent = weatherIcon(current.shortForecast);
+        if (noteEl) noteEl.textContent = gutterNote(current);
+        if (daysEl) {
+          var dayPeriods = periods.filter(function (period) { return period.isDaytime; }).slice(0, 3);
+          if (dayPeriods.length < 3) dayPeriods = periods.slice(0, 3);
+          daysEl.innerHTML = dayPeriods.map(function (period) {
+            return '<div class="wx-day"><small>' + period.name + "</small><span>" + weatherIcon(period.shortForecast) + "</span><b>" + period.temperature + "°</b></div>";
+          }).join("");
+        }
+      });
+  }
+
+  function fallbackMemphis(reason) {
+    showForecast(MEMPHIS.lat, MEMPHIS.lon, reason || "Showing the Memphis, TN forecast from the National Weather Service.")
+      .catch(function () {
+        if (placeEl) placeEl.textContent = MEMPHIS.label;
+        if (sourceEl) sourceEl.textContent = "The National Weather Service forecast could not be loaded right now.";
+        if (descEl) descEl.textContent = "Forecast unavailable";
+        if (tempEl) tempEl.textContent = "—";
+      });
+  }
+
+  if (!document.getElementById("weather")) return;
+
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      function (position) {
+        showForecast(
+          position.coords.latitude,
+          position.coords.longitude,
+          "Using your location for the National Weather Service forecast."
+        ).catch(function () {
+          fallbackMemphis("Showing the Memphis, TN forecast.");
+        });
+      },
+      function () {
+        fallbackMemphis("Showing the Memphis, TN forecast.");
+      },
+      { enableHighAccuracy: false, timeout: 7000, maximumAge: 600000 }
+    );
+  } else {
+    fallbackMemphis("Showing the Memphis, TN forecast.");
+  }
+})();
