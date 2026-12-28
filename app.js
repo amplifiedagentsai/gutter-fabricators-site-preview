@@ -20,7 +20,7 @@
     });
   }
 
-  // Services dropdown: hover/focus opens on desktop (CSS); chevron button toggles on
+  // Header dropdowns (Services, About Us): hover/focus opens on desktop (CSS); chevron button toggles on
   // touch/keyboard; on mobile the Services link and chevron expand/collapse the list.
   var mobileNav = window.matchMedia("(max-width: 980px)");
   var dropdowns = Array.prototype.slice.call(document.querySelectorAll(".nav-dropdown"));
@@ -51,7 +51,9 @@
       link.addEventListener("click", function (e) {
         if (mobileNav.matches) {
           e.preventDefault();
-          setDropdown(dd, !dd.classList.contains("is-open"));
+          var open = !dd.classList.contains("is-open");
+          closeDropdowns(dd);
+          setDropdown(dd, open);
         }
       });
     }
@@ -65,6 +67,23 @@
         }
       }
     });
+    // Desktop: hovering or focusing one dropdown closes any other open dropdown.
+    function closeOtherDropdowns() {
+      if (mobileNav.matches) return;
+      dropdowns.forEach(function (other) {
+        if (other === dd) return;
+        var otherActive = other.classList.contains("is-open") || other.matches(":hover") || other.contains(document.activeElement);
+        setDropdown(other, false);
+        if (otherActive) other.classList.add("is-dismissed");
+      });
+    }
+    dd.addEventListener("mouseenter", function () {
+      closeOtherDropdowns();
+      dd.classList.remove("is-dismissed");
+    });
+    dd.addEventListener("focusin", closeOtherDropdowns);
+    if (btn) btn.addEventListener("click", function () { dd.classList.remove("is-dismissed"); });
+
     // Desktop: reset click-toggled / Escape-dismissed state once the pointer or focus leaves.
     dd.addEventListener("mouseleave", function () {
       if (mobileNav.matches) return;
