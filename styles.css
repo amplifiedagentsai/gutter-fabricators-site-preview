@@ -962,7 +962,8 @@ html.js:not(.reduce-motion) body.is-ready .hero-points { transition-delay: 0.54s
 .area-map[data-active-county] .map-county { opacity: 0.86; }
 .area-map[data-active-county="shelby"] .map-county[data-county="Shelby County, TN"],
 .area-map[data-active-county="tipton"] .map-county[data-county="Tipton County, TN"],
-.area-map[data-active-county="desoto"] .map-county[data-county="DeSoto County, MS"] {
+.area-map[data-active-county="desoto"] .map-county[data-county="DeSoto County, MS"],
+.area-map[data-active-county="fayette"] .map-county[data-county="Fayette County, TN"] {
   opacity: 1;
   stroke: #ffffff;
   stroke-width: 3.6;
