@@ -830,7 +830,7 @@ html.js:not(.reduce-motion) body.is-ready .hero-points { transition-delay: 0.54s
 }
 .area-map {
   width: 100%;
-  height: 100%;
+  height: auto;
   display: block;
 }
 @media (max-width: 860px) {
