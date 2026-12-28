@@ -375,6 +375,43 @@ p { margin: 0 0 1rem; }
   font-size: 0.92rem;
 }
 .check input { width: auto; margin-top: 4px; }
+/* Optional SMS (A2P 10DLC) consent on quote forms */
+.sms-consent {
+  margin: 2px 0 14px;
+  padding: 12px 14px 10px;
+  border: 1px solid #d9e2ef;
+  border-left: 4px solid var(--navy);
+  border-radius: 12px;
+  background: #f4f7fb;
+}
+.quote-card .sms-consent .check {
+  margin-bottom: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #334155;
+  cursor: pointer;
+}
+.quote-card .sms-consent .check input {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  margin: 3px 0 0;
+  padding: 0;
+  accent-color: var(--navy);
+}
+.sms-consent-links {
+  margin: 8px 0 0 26px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #475569;
+}
+.sms-consent-links a {
+  color: var(--navy);
+  font-weight: 800;
+  text-decoration: underline;
+}
+.sms-consent-links a:hover, .sms-consent-links a:focus-visible { color: var(--red); }
+
 .form-note { min-height: 1.3em; margin: 10px 0 0; font-weight: 700; color: var(--navy); }
 .form-call { margin: 8px 0 0; text-align: center; }
 .form-call a { color: var(--red); font-weight: 800; }
@@ -1352,4 +1389,75 @@ html.js:not(.reduce-motion) body.is-ready .hero-points { transition-delay: 0.54s
 @media (prefers-reduced-motion: reduce) {
   .nav-dropdown-menu, .nav-dropdown-toggle svg { transition: none; }
   .nav-dropdown.is-open .nav-dropdown-menu { animation: none; }
+}
+
+/* HTML sitemap page */
+.sm-hero-lead { max-width: 640px; margin: 14px 0 0; font-size: 1.1rem; line-height: 1.55; }
+.sm-jump { background: #fff; border-bottom: 1px solid #d9e2ef; }
+.sm-jump-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 16px; padding-bottom: 16px; }
+.sm-jump-label { font-weight: 800; color: var(--navy-deep); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.78rem; margin-right: 4px; }
+.sm-jump a {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #cfd9e8;
+  background: #f4f7fb;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+.sm-jump a:hover, .sm-jump a:focus-visible { background: var(--navy); border-color: var(--navy); color: #fff; }
+.sm-section { padding: 56px 0; background: #fff; scroll-margin-top: 90px; }
+.sm-section.sm-alt { background: #f4f7fb; }
+.sm-head { max-width: 760px; margin-bottom: 26px; }
+.sm-head h2 { margin: 4px 0 8px; color: var(--navy-deep); }
+.sm-head p { color: #475569; }
+.sm-head a { color: var(--navy); font-weight: 700; }
+.sm-grid { display: grid; gap: 22px; }
+.sm-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sm-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sm-grid-follow { margin-top: 22px; }
+.sm-card {
+  background: #fff;
+  border: 1px solid #e3e9f2;
+  border-top: 5px solid #e0b44a;
+  border-radius: 20px;
+  padding: 22px 24px 20px;
+  box-shadow: 0 14px 34px rgba(7, 38, 84, 0.08);
+}
+.sm-card h3 { margin: 0 0 6px; color: var(--navy-deep); font-size: 1.45rem; line-height: 1.15; scroll-margin-top: 100px; }
+.sm-card-blurb { margin: 0 0 14px; color: #5b6776; }
+.sm-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sm-links a {
+  display: block;
+  position: relative;
+  padding: 8px 10px 8px 28px;
+  border-radius: 10px;
+  color: var(--navy-deep);
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.4;
+}
+.sm-links a::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 15px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.sm-links a:hover, .sm-links a:focus-visible { background: var(--navy); color: #fff; }
+.sm-links a:hover::before, .sm-links a:focus-visible::before { background: #ffd166; }
+.sm-links a[aria-current="page"] { color: #5b6776; font-style: italic; }
+.sm-links-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; }
+@media (max-width: 960px) {
+  .sm-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .sm-section { padding: 40px 0; }
+  .sm-grid-2, .sm-grid-3, .sm-links-cols { grid-template-columns: minmax(0, 1fr); }
+  .sm-card { padding: 18px 16px 16px; }
 }
