@@ -496,22 +496,6 @@ p { margin: 0 0 1rem; }
 .cta-inner h2 { margin-bottom: 8px; }
 .cta-inner p { margin: 0; }
 
-.area-track {
-  overflow: hidden;
-  margin: 8px 0 22px;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-.area-marquee {
-  display: flex;
-  gap: 28px;
-  width: max-content;
-  animation: marquee 22s linear infinite;
-  font-family: var(--display);
-  font-size: 2.4rem;
-  font-weight: 800;
-  color: var(--navy);
-  text-transform: uppercase;
-}
 .area-pills {
   display: flex;
   flex-wrap: wrap;
@@ -733,14 +717,9 @@ html.js:not(.reduce-motion) body.is-ready .hero-points { transition-delay: 0.54s
   from { background-position: 0 0; }
   to { background-position: 28px 80px; }
 }
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-media img, .hero-rain, .area-marquee, .reveal, .load-item, .btn, .service-card, .site-header, .hero-copy h1, .hero-lead, .hero-actions, .hero-points, .cred-card {
+  .hero-media img, .hero-rain, .reveal, .load-item, .btn, .service-card, .site-header, .hero-copy h1, .hero-lead, .hero-actions, .hero-points, .cred-card {
     animation: none !important;
     transition: none !important;
     transform: none !important;
@@ -815,33 +794,119 @@ html.js:not(.reduce-motion) body.is-ready .hero-points { transition-delay: 0.54s
   color: var(--navy-deep);
 }
 .area-city-panel > p { color: var(--muted); margin-top: 0; }
-.area-city-list {
+.area-city-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 8px 10px 6px;
+}
+.county-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin: 22px 0 18px;
+  padding: 4px;
+  background: #f1f4f9;
+  border: 1px solid #e3e9f2;
+  border-radius: 999px;
+}
+.county-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--navy-deep);
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.2;
+  padding: 11px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.county-tab:hover { background: rgba(12, 63, 136, 0.08); }
+.county-tab[aria-selected="true"] {
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(7, 38, 84, 0.18);
+}
+.county-tab:focus-visible {
+  outline: 3px solid rgba(208, 18, 26, 0.55);
+  outline-offset: 2px;
+}
+.county-panel { margin: 0 0 22px; }
+.county-panel:focus { outline: none; }
+.county-panel:focus-visible {
+  outline: 3px solid rgba(12, 63, 136, 0.35);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+.js .county-panel:not(.is-active) { display: none; }
+.county-summary {
+  margin: 0 0 14px;
+  color: var(--navy-deep);
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.4;
+}
+.county-towns {
   list-style: none;
   padding: 0;
-  margin: 18px 0 22px;
+  margin: 0;
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
-.area-city-list li {
+.county-towns a {
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: #f4f7fb;
-  border-left: 5px solid var(--red);
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 14px;
   border-radius: 12px;
-  padding: 12px 14px;
-  font-weight: 800;
+  background: #f6f8fb;
+  border: 1px solid #e6ebf3;
   color: var(--navy-deep);
-  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
-.area-city-list li span {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--red);
-  box-shadow: 0 0 0 5px rgba(208, 18, 26, 0.16);
-  flex: 0 0 auto;
+.county-towns a:hover,
+.county-towns a:focus-visible {
+  background: #fff;
+  border-color: var(--navy);
+  color: var(--navy);
+  box-shadow: 0 4px 12px rgba(7, 38, 84, 0.08);
 }
+.county-hq-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--red);
+  background: rgba(208, 18, 26, 0.08);
+  border-radius: 999px;
+  padding: 2px 7px;
+}
+.county-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.county-all-link {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(12, 63, 136, 0.35);
+  padding-bottom: 1px;
+}
+.county-all-link:hover,
+.county-all-link:focus-visible {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+.county-all-link::after { content: " \2192"; }
+
 .area-map-wrap {
   background: #061833;
   border-radius: 20px;
@@ -853,9 +918,25 @@ html.js:not(.reduce-motion) body.is-ready .hero-points { transition-delay: 0.54s
   height: auto;
   display: block;
 }
+.area-map .map-county {
+  transition: opacity 0.25s ease, stroke-width 0.25s ease;
+}
+.area-map[data-active-county] .map-county { opacity: 0.86; }
+.area-map[data-active-county="shelby"] .map-county[data-county="Shelby County, TN"],
+.area-map[data-active-county="tipton"] .map-county[data-county="Tipton County, TN"],
+.area-map[data-active-county="desoto"] .map-county[data-county="DeSoto County, MS"] {
+  opacity: 1;
+  stroke: #ffffff;
+  stroke-width: 3.6;
+}
 @media (max-width: 860px) {
   .area-map-layout { grid-template-columns: 1fr; padding: 16px; }
   .area-map-wrap { min-height: 0; }
+  .area-city-panel { padding: 6px 2px 4px; }
+}
+@media (max-width: 420px) {
+  .county-tab { font-size: 0.9rem; padding: 10px 4px; }
+  .county-towns { grid-template-columns: 1fr; }
 }
 
 .review-widget-wrap { margin-top: 8px; }

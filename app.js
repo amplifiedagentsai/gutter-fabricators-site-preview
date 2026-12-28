@@ -247,6 +247,45 @@
       });
   }
 
+  // Homepage county tabs (Cities we serve)
+  (function () {
+    var tablist = document.querySelector(".county-tabs[role='tablist']");
+    if (!tablist) return;
+    var tabs = Array.prototype.slice.call(tablist.querySelectorAll("[role='tab']"));
+    var map = document.querySelector(".area-map-layout .area-map");
+    function activate(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute("aria-controls"));
+        if (panel) {
+          panel.classList.toggle("is-active", on);
+          if (on) panel.removeAttribute("hidden");
+          else panel.setAttribute("hidden", "");
+        }
+      });
+      if (map) map.setAttribute("data-active-county", tab.id.replace("county-tab-", ""));
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { activate(tab, false); });
+      tab.addEventListener("keydown", function (e) {
+        var next = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = tabs[(i + 1) % tabs.length];
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === "Home") next = tabs[0];
+        else if (e.key === "End") next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          activate(next, true);
+        }
+      });
+    });
+    var initial = tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0] || tabs[0];
+    activate(initial, false);
+  })();
+
   if (!document.getElementById("weather")) return;
 
   if (navigator.geolocation) {
@@ -268,4 +307,5 @@
   } else {
     fallbackMemphis("Showing the Memphis, TN forecast.");
   }
+
 })();
