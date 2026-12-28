@@ -11,11 +11,102 @@
       navToggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
     nav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
+      link.addEventListener("click", function (e) {
+        // Mobile: tapping "Services" expands the dropdown instead of closing the menu.
+        if (link.classList.contains("nav-dropdown-link") && window.matchMedia("(max-width: 980px)").matches) return;
         nav.classList.remove("open");
         navToggle.setAttribute("aria-expanded", "false");
       });
     });
+  }
+
+  // Services dropdown: hover/focus opens on desktop (CSS); chevron button toggles on
+  // touch/keyboard; on mobile the Services link and chevron expand/collapse the list.
+  var mobileNav = window.matchMedia("(max-width: 980px)");
+  var dropdowns = Array.prototype.slice.call(document.querySelectorAll(".nav-dropdown"));
+  function setDropdown(dd, open) {
+    dd.classList.toggle("is-open", open);
+    if (open) dd.classList.remove("is-dismissed");
+    var btn = dd.querySelector(".nav-dropdown-toggle");
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function closeDropdowns(except) {
+    dropdowns.forEach(function (dd) {
+      if (dd !== except && dd.classList.contains("is-open")) setDropdown(dd, false);
+    });
+  }
+  dropdowns.forEach(function (dd) {
+    var btn = dd.querySelector(".nav-dropdown-toggle");
+    var link = dd.querySelector(".nav-dropdown-link");
+    if (btn) {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var open = !dd.classList.contains("is-open");
+        closeDropdowns(dd);
+        setDropdown(dd, open);
+      });
+    }
+    if (link) {
+      link.addEventListener("click", function (e) {
+        if (mobileNav.matches) {
+          e.preventDefault();
+          setDropdown(dd, !dd.classList.contains("is-open"));
+        }
+      });
+    }
+    dd.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" && !mobileNav.matches && (e.target === link || e.target === btn)) {
+        var first = dd.querySelector(".nav-dropdown-menu a");
+        if (first) {
+          e.preventDefault();
+          setDropdown(dd, true);
+          first.focus();
+        }
+      }
+    });
+    // Desktop: reset click-toggled / Escape-dismissed state once the pointer or focus leaves.
+    dd.addEventListener("mouseleave", function () {
+      if (mobileNav.matches) return;
+      setDropdown(dd, false);
+      if (!dd.contains(document.activeElement)) dd.classList.remove("is-dismissed");
+    });
+    dd.addEventListener("focusout", function (e) {
+      if (mobileNav.matches || dd.contains(e.relatedTarget)) return;
+      setDropdown(dd, false);
+      if (!dd.matches(":hover")) dd.classList.remove("is-dismissed");
+    });
+  });
+  if (dropdowns.length) {
+    document.addEventListener("click", function (e) {
+      dropdowns.forEach(function (dd) {
+        if (!dd.contains(e.target)) setDropdown(dd, false);
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" && e.key !== "Esc") return;
+      var closedDropdown = false;
+      dropdowns.forEach(function (dd) {
+        var inside = dd.contains(document.activeElement);
+        if (dd.classList.contains("is-open") || (!mobileNav.matches && inside)) {
+          setDropdown(dd, false);
+          if (!mobileNav.matches) dd.classList.add("is-dismissed");
+          closedDropdown = true;
+          var btn = dd.querySelector(".nav-dropdown-toggle");
+          if (inside && btn) btn.focus();
+        }
+      });
+      if (!closedDropdown && nav && navToggle && mobileNav.matches && nav.classList.contains("open")) {
+        nav.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.focus();
+      }
+    });
+    if (navToggle && nav) {
+      navToggle.addEventListener("click", function () {
+        if (!nav.classList.contains("open")) closeDropdowns(null);
+      });
+    }
   }
 
   document.querySelectorAll(".load-item").forEach(function (el, index) {

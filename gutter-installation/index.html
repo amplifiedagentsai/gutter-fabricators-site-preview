@@ -10,7 +10,7 @@
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
   <link rel="icon" href="../assets/logo.png">
   <link rel="stylesheet" href="../fonts/fonts.css">
-  <link rel="stylesheet" href="../styles.css?v=98">
+  <link rel="stylesheet" href="../styles.css?v=100">
   <link rel="stylesheet" href="../pages.css?v=4">
   <link rel="stylesheet" href="../inner.css?v=4">
   <link rel="stylesheet" href="../services.css?v=1">
@@ -208,7 +208,23 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="../">Home</a>
-        <a href="../gutter-services/" aria-current="page">Services</a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown-bar">
+            <a class="nav-dropdown-link" href="../gutter-services/" aria-current="page">Services</a>
+            <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="services-menu" aria-label="Show service pages">
+              <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true" focusable="false"><path d="M1.2 1.4 6 6.2l4.8-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <ul class="nav-dropdown-menu" id="services-menu">
+            <li><a href="../gutter-services/">All Gutter Services</a></li>
+            <li><a href="../gutter-installation/" aria-current="page">Gutter Installation</a></li>
+            <li><a href="../gutter-repair-services/">Gutter Repair Services</a></li>
+            <li><a href="../gutter-cleaning-services/">Gutter Cleaning Services</a></li>
+            <li><a href="../gutter-leaf-guards/">Gutter Leaf Guards</a></li>
+            <li><a href="../gutter-flashing/">Gutter Flashing</a></li>
+            <li><a href="../gutter-helmet/">Gutter Helmet®</a></li>
+          </ul>
+        </div>
         <a href="../about-us/">About</a>
         <a href="../service-areas/">Service Areas</a>
         <a href="../reviews/">Reviews</a>
@@ -620,7 +636,7 @@
     <a class="btn btn-red" href="#quote">Free Quote</a>
   </div>
 
-  <script src="../app.js?v=98"></script>
+  <script src="../app.js?v=100"></script>
   <script src="../services.js?v=1"></script>
 </body>
 </html>
