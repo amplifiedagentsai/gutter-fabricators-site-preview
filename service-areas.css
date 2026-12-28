@@ -1,0 +1,75 @@
+/* Service Areas hub page */
+.sa-map-section .section-head { max-width: 760px; margin-bottom: 28px; }
+.sa-map-section .section-head p:last-child { color: var(--muted); font-size: 1.08rem; }
+
+.sa-map-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(340px, 1.1fr);
+  gap: 28px;
+  align-items: start;
+}
+.sa-county-stack { display: grid; gap: 16px; }
+.sa-county-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px 22px 18px;
+  border-top: 5px solid #e0b44a;
+  box-shadow: 0 14px 34px rgba(7, 38, 84, 0.10);
+}
+.sa-county-num {
+  margin: 0 0 4px;
+  color: var(--red);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+}
+.sa-county-card h3 {
+  margin: 0 0 6px;
+  color: var(--navy-deep);
+  font-size: 1.7rem;
+  line-height: 1.05;
+}
+.sa-county-blurb { margin: 0 0 12px; color: var(--muted); }
+.sa-city-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sa-city-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f4f7fb;
+  border-radius: 999px;
+  padding: 8px 14px 8px 12px;
+  font-weight: 800;
+  color: var(--navy-deep);
+  text-decoration: none;
+}
+.sa-city-list a span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 4px rgba(208, 18, 26, 0.14);
+  flex: 0 0 auto;
+}
+.sa-city-list a:hover, .sa-city-list a:focus-visible { background: var(--navy); color: #fff; }
+.sa-map-wrap {
+  position: sticky;
+  top: 96px;
+  background: #061833;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.sa-map-wrap .area-map { width: 100%; height: auto; display: block; }
+.sa-note { margin: 26px 0 0; color: #2a3441; font-size: 1.05rem; }
+.site-nav a[aria-current="page"] { color: var(--red); }
+
+@media (max-width: 980px) {
+  .sa-map-layout { grid-template-columns: 1fr; }
+  .sa-map-wrap { position: static; order: -1; }
+}
