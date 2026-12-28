@@ -1,6 +1,4 @@
-/* Service Pages & BNI Trust Badge Styles — Gutter Fabricators LLC */
 
-/* ---- Proud BNI Member Badge (shared across Homepage, About Us, Service Pages) ---- */
 .bni-trust-bar {
   margin-top: 20px;
   padding: 24px 0 28px;
@@ -63,7 +61,6 @@
   color: var(--muted);
 }
 
-/* ---- Service Page Quick-Jump Sub-Nav ---- */
 .svc-subnav {
   position: sticky;
   top: var(--header);
@@ -106,7 +103,6 @@
   background: var(--red-dark) !important;
 }
 
-/* ---- Section Foundations ---- */
 .svc-band {
   padding: 68px 0;
 }
@@ -142,7 +138,6 @@
   color: rgba(255, 255, 255, 0.86);
 }
 
-/* ---- Split Content + Photo Showcase ---- */
 .svc-split {
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
@@ -173,7 +168,6 @@
   border-top: 1px solid var(--line);
 }
 
-/* ---- Icon Feature Cards (No 01/02/03 numbers) ---- */
 .svc-icon-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -237,7 +231,6 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* ---- Visual Checklist ---- */
 .svc-checklist {
   list-style: none;
   padding: 0;
@@ -276,7 +269,6 @@
   background-color: var(--red);
 }
 
-/* ---- Interactive On-Page Tool Card ---- */
 .svc-tool-shell {
   background: var(--white);
   border: 1px solid var(--line);
@@ -374,7 +366,6 @@
   margin-top: 16px;
 }
 
-/* ---- Interactive Tabs (Comparison / Options) ---- */
 .svc-tabs-nav {
   display: flex;
   flex-wrap: wrap;
@@ -422,7 +413,6 @@
   border-radius: 14px;
 }
 
-/* ---- Real Project Photo Gallery ---- */
 .svc-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -451,7 +441,6 @@
   color: var(--muted);
 }
 
-/* ---- Enlarged Cinema Video Frame (Gutter Helmet) ---- */
 .svc-video-showcase {
   max-width: 980px;
   margin: 0 auto;
@@ -474,7 +463,6 @@
   border: 0;
 }
 
-/* ---- Official Badges Row (Gutter Helmet) ---- */
 .svc-badges-row {
   display: flex;
   flex-wrap: wrap;
@@ -493,7 +481,6 @@
   border: 1px solid var(--line);
 }
 
-/* ---- Local Family-Owned Trust + BNI Band ---- */
 .svc-local-trust {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -511,7 +498,6 @@
   gap: 14px;
 }
 
-/* ---- Interactive FAQ Accordion ---- */
 .svc-faq-list {
   display: grid;
   gap: 12px;
@@ -561,7 +547,6 @@
   padding-top: 14px;
 }
 
-/* ---- Service Directory Cards (for Hub & Related Services) ---- */
 .svc-dir-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -614,7 +599,6 @@
   text-decoration: underline;
 }
 
-/* ---- Mid-Page CTA Banner ---- */
 .svc-cta-banner {
   background: linear-gradient(120deg, var(--navy-deep) 0%, var(--navy) 65%, #1652a8 100%);
   color: var(--white);
@@ -643,7 +627,6 @@
   gap: 12px;
 }
 
-/* ---- Responsive ---- */
 @media (max-width: 960px) {
   .svc-split,
   .svc-tool-grid,

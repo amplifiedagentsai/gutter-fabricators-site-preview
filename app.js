@@ -15,7 +15,6 @@
     });
     nav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function (e) {
-        // Mobile: tapping "Services" expands the dropdown instead of closing the menu.
         if (link.classList.contains("nav-dropdown-link") && window.matchMedia("(max-width: 980px)").matches) return;
         nav.classList.remove("open");
         navToggle.setAttribute("aria-expanded", "false");
@@ -26,8 +25,6 @@
     });
   }
 
-  // Header dropdowns (Services, About Us): hover/focus opens on desktop (CSS); chevron button toggles on
-  // touch/keyboard; on mobile the Services link and chevron expand/collapse the list.
   var mobileNav = window.matchMedia("(max-width: 980px)");
   var dropdowns = Array.prototype.slice.call(document.querySelectorAll(".nav-dropdown"));
   function setDropdown(dd, open) {
@@ -73,7 +70,6 @@
         }
       }
     });
-    // Desktop: hovering or focusing one dropdown closes any other open dropdown.
     function closeOtherDropdowns() {
       if (mobileNav.matches) return;
       dropdowns.forEach(function (other) {
@@ -90,7 +86,6 @@
     dd.addEventListener("focusin", closeOtherDropdowns);
     if (btn) btn.addEventListener("click", function () { dd.classList.remove("is-dismissed"); });
 
-    // Desktop: reset click-toggled / Escape-dismissed state once the pointer or focus leaves.
     dd.addEventListener("mouseleave", function () {
       if (mobileNav.matches) return;
       setDropdown(dd, false);
@@ -366,7 +361,6 @@
       });
   }
 
-  // Homepage county tabs (Cities we serve)
   (function () {
     var tablist = document.querySelector(".county-tabs[role='tablist']");
     if (!tablist) return;

@@ -1,9 +1,7 @@
 
-/* Redesigned inner pages for the Gutter Fabricators preview. Matches the approved homepage. */
 
 .ip-page { background: var(--paper); }
 
-/* Hero */
 .inner-hero {
   position: relative;
   background-color: var(--navy-ink);
@@ -54,10 +52,8 @@
 .ip-hero-meta { color: #ffd166; font-weight: 700; letter-spacing: 0.04em; margin: -6px 0 16px; }
 .inner-hero .quote-card h2 { font-size: 2rem; }
 
-/* Credentials under hero */
 .ip-credentials { padding-top: 34px; padding-bottom: 34px; }
 
-/* Sections */
 .ip-section { padding: 72px 0; }
 .ip-base { background: var(--paper); }
 .ip-alt { background: var(--cream); }
@@ -106,13 +102,11 @@ ol.ip-list { list-style: decimal; }
 .ip-list li { display: list-item; margin: 0 0 8px; line-height: 1.6; }
 .ip-list li::marker { color: var(--red); }
 
-/* Intro callout */
 .ip-callout { background: var(--navy-deep); color: #fff; padding: 26px 0; }
 .ip-callout-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .ip-callout h2 { font-family: var(--display); color: #fff; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1; margin: 0; }
 .ip-callout .btn-white { background: #fff; color: var(--navy-deep); }
 
-/* Cards */
 .ip-cards { display: grid; gap: 20px; margin: 22px 0 8px; }
 .ip-cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ip-cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -148,7 +142,6 @@ ol.ip-list { list-style: decimal; }
 .ip-media-card .ip-figure img { border-radius: 0; box-shadow: none; }
 .ip-media-card h3, .ip-media-card h4, .ip-media-card p { padding-left: 22px; padding-right: 22px; }
 
-/* Check items */
 .ip-checks {
   list-style: none;
   padding: 0;
@@ -182,7 +175,6 @@ ol.ip-list { list-style: decimal; }
   place-items: center;
 }
 
-/* Split */
 .ip-split {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -211,7 +203,6 @@ ol.ip-list { list-style: decimal; }
 .ip-split-copy .ip-card { padding: 16px 16px 14px; }
 .ip-split-copy .ip-card h3 { font-size: 1.3rem; }
 
-/* Link cards (city service links) */
 .ip-linkcards { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 8px 0; }
 .ip-linkcards.n2, .ip-linkcards.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ip-linkcard {
@@ -232,7 +223,6 @@ a.ip-linkcard:hover { transform: translateY(-3px); }
 .ip-linkcard .ip-card-num { color: #ffd166; }
 .ip-linkcard-more { margin-top: auto; color: #ffd166; font-weight: 700; }
 
-/* Buttons and chips */
 .ip-btnrow { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 4px; }
 .ip-btnrow.center { justify-content: center; }
 .ip-chip {
@@ -253,7 +243,6 @@ a.ip-linkcard:hover { transform: translateY(-3px); }
 .ip-chipband .eyebrow { text-align: center; margin-bottom: 14px; }
 .ip-chipband .ip-btnrow { margin: 0; }
 
-/* Badges */
 .ip-badges {
   display: flex;
   flex-wrap: wrap;
@@ -277,7 +266,6 @@ a.ip-linkcard:hover { transform: translateY(-3px); }
   border-radius: 0;
 }
 
-/* Dark photo bands */
 .ip-dark {
   position: relative;
   background-color: var(--navy-deep);
@@ -299,7 +287,6 @@ a.ip-linkcard:hover { transform: translateY(-3px); }
 .ip-dark .ip-card h3 { color: var(--navy-deep); }
 .ip-dark .ip-card p { color: #2a3441; }
 
-/* CTA band */
 .ip-cta {
   background: linear-gradient(120deg, var(--navy-ink), var(--navy));
   color: #fff;
@@ -322,7 +309,6 @@ a.ip-linkcard:hover { transform: translateY(-3px); }
 .ip-cta a:not(.btn) { color: #fff; text-decoration: underline; }
 .ip-cta .hero-actions { justify-content: flex-end; }
 
-/* FAQ */
 .ip-faq-section .faq-list { display: grid; gap: 12px; margin: 18px 0 8px; }
 .ip-faq-section .faq-item, .ip-article .faq-item {
   background: #fff;
@@ -337,7 +323,6 @@ a.ip-linkcard:hover { transform: translateY(-3px); }
 .ip-faq-section .page-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .ip-faq-section .ip-twocol { align-items: start; }
 
-/* Services band */
 .ip-service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ip-services .section-head h2, .ip-blog-index .section-head h2, .ip-reviews .section-head h2, .ip-related .section-head h2, .ip-map .section-head h2 {
   font-family: var(--display);
@@ -348,7 +333,6 @@ a.ip-linkcard:hover { transform: translateY(-3px); }
 }
 .ip-service-grid .service-card img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; height: auto; }
 
-/* Reviews */
 .ip-intro-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.6fr); gap: 40px; align-items: center; }
 .ip-rating {
   background: var(--navy-deep);
@@ -377,7 +361,6 @@ a.ip-linkcard:hover { transform: translateY(-3px); }
 .ip-review p { margin: 0 0 10px; color: #2a3441; }
 .ip-review footer { margin-top: auto; font-weight: 800; color: var(--navy); }
 
-/* Contact */
 .ip-contact-list { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 12px; }
 .ip-contact-list li {
   background: #fff;
@@ -393,11 +376,9 @@ a.ip-linkcard:hover { transform: translateY(-3px); }
 .ip-contact-list a { color: var(--navy-deep) !important; text-decoration: none !important; }
 .ip-map .map-embed iframe { width: 100%; height: 460px; border: 0; border-radius: var(--radius); box-shadow: var(--shadow); }
 
-/* Legal */
 .ip-legal-doc { max-width: 900px; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 44px 48px; box-shadow: 0 12px 32px rgba(7, 38, 84, 0.06); }
 .ip-legal-doc h3 { padding-top: 10px; border-top: 1px solid var(--line); }
 
-/* Blog index */
 .ip-post-grid { gap: 26px; }
 .ip-post-card {
   border-radius: var(--radius);
@@ -414,7 +395,6 @@ a.ip-linkcard:hover { transform: translateY(-3px); }
 .ip-post-card.featured .post-card-body { padding: 36px; display: flex; flex-direction: column; justify-content: center; }
 .ip-post-card.featured h3 { font-size: 2.4rem; }
 
-/* Blog posts */
 .ip-post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
 .ip-article { max-width: none; padding: 0; }
 .ip-article .post-feature { margin: 0 0 30px; }
@@ -480,7 +460,6 @@ a.ip-linkcard:hover { transform: translateY(-3px); }
 .ip-postnav-link span { color: var(--red); font-weight: 800; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; }
 .ip-postnav-link strong { font-family: var(--display); font-size: 1.35rem; line-height: 1.05; color: var(--navy-deep); }
 
-/* Helmet video stays full content width */
 .video-feature .wrap { max-width: 1180px; }
 
 @media (max-width: 980px) {
@@ -502,11 +481,9 @@ a.ip-linkcard:hover { transform: translateY(-3px); }
   .inner-hero .hero-actions .btn { width: 100%; justify-content: center; }
 }
 
-/* Long URLs in legal text must wrap on small screens */
 .ip-legal-doc a, .ip-legal-doc p, .ip-card p { overflow-wrap: anywhere; }
 .ip-cards > *, .ip-checks > * { min-width: 0; }
 
-/* FAQ grouped by service */
 .ip-faq-section .faq-intro { margin: 0 0 18px; max-width: 46rem; }
 .faq-jump {
   display: flex;
@@ -589,7 +566,6 @@ a.ip-linkcard:hover { transform: translateY(-3px); }
   .faq-group-head { align-items: flex-start; }
 }
 
-/* ===== GB-98: restyled list layouts (replaces numbered 01/02/03 card grids) ===== */
 .ip-flow a.gf-svc-link { color: var(--navy-deep); text-decoration: none; }
 .gf-svc-links {
   display: grid;
@@ -646,7 +622,6 @@ a.ip-linkcard:hover { transform: translateY(-3px); }
 .gf-svc-link-more { align-items: center; }
 .gf-svc-link-more .gf-svc-arrow { font-size: 0.9rem; white-space: nowrap; }
 
-/* Statement pair (non-link highlight cards) */
 .gf-statements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 8px; }
 .gf-statement {
   display: flex; align-items: center; gap: 14px;
@@ -656,7 +631,6 @@ a.ip-linkcard:hover { transform: translateY(-3px); }
 .gf-statement .gf-svc-ico { background: rgba(255,255,255,0.12); color: #ffd166; }
 .gf-statement strong { font-family: var(--display); font-size: 1.55rem; line-height: 1.05; color: #fff; }
 
-/* Checklist panel: one soft-tinted card, two columns */
 .gf-list { list-style: none; padding: 0; margin: 18px 0 10px; }
 .gf-list li { display: flex; align-items: flex-start; gap: 12px; min-width: 0; line-height: 1.5; }
 .gf-li-ico { flex: 0 0 auto; display: grid; place-items: center; }
@@ -687,7 +661,6 @@ a.ip-linkcard:hover { transform: translateY(-3px); }
 .gf-list-panel .gf-li-body { font-size: 1.02rem; padding-top: 2px; }
 .gf-list-panel.gf-list-long { grid-template-columns: 1fr; }
 
-/* Icon-row list: crisp white rows, distinct from the tinted panel */
 .gf-list-rows {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

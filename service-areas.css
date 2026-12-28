@@ -1,4 +1,3 @@
-/* Service Areas hub page */
 .sa-map-section .section-head { max-width: 760px; margin-bottom: 28px; }
 .sa-map-section .section-head p:last-child { color: var(--muted); font-size: 1.08rem; }
 
@@ -74,7 +73,6 @@
   .sa-map-wrap { position: static; order: -1; }
 }
 
-/* City service-area pages & regional hub additions */
 .sa-extra-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

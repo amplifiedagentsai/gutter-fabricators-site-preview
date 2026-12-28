@@ -1,6 +1,4 @@
-/* Interactive Tools & Navigation for Gutter Fabricators Service Pages */
 (function () {
-  // Smooth quote form prefill helper
   function prefillQuote(serviceValue, noteText) {
     var form = document.getElementById("quote-form") || document.getElementById("hero-form");
     if (!form) return;
@@ -31,7 +29,6 @@
     );
   });
 
-  // Generic Tab Switcher
   document.querySelectorAll("[data-tabs]").forEach(function (wrap) {
     var btns = wrap.querySelectorAll(".svc-tab-btn");
     var panels = wrap.querySelectorAll(".svc-tab-panel");
@@ -48,7 +45,6 @@
     });
   });
 
-  // Generic Interactive Selector / Diagnostic Tool
   document.querySelectorAll("[data-tool]").forEach(function (tool) {
     var mode = tool.getAttribute("data-tool");
     var outKicker = tool.querySelector("[data-res-kicker]");
@@ -63,7 +59,6 @@
       outList.innerHTML = items.map(function (it) { return "<li>" + it + "</li>"; }).join("");
     }
 
-    // Single-choice chip groups & multi-choice chip groups
     tool.querySelectorAll(".svc-chip").forEach(function (chip) {
       chip.addEventListener("click", function () {
         var group = chip.closest("[data-group]");
@@ -104,7 +99,7 @@
           overflow: {
             kicker: "Recommended starting point",
             title: "Gutter Cleaning & Pitch Inspection",
-            body: "Overflowing water usually starts with compacted leaves, roof grit, or a downspout clog—sometimes paired with a low spot in the run.",
+            body: "Overflowing water usually starts with compacted leaves, roof grit, or a downspout clog, sometimes paired with a low spot in the run.",
             bullets: [
               "Full debris removal and downspout flush",
               "Check pitch, hangers, and corner miters while on the ladder",
@@ -146,7 +141,7 @@
           leaves: {
             kicker: "Recommended starting point",
             title: "Gutter Leaf Guards or Gutter Helmet®",
-            body: "Stop climbing ladders every fall and spring. We match guard systems to your exact tree canopy—hardwood leaves, maple seeds, or pine needles.",
+            body: "Stop climbing ladders every fall and spring. We match guard systems to your exact tree canopy: hardwood leaves, maple seeds, or pine needles.",
             bullets: [
               "Black-on-Black 18-mesh, Stainless Steel micro-mesh, or Tiny Hole Black",
               "Licensed Gutter Helmet® dealer for solid-cover protection",
@@ -195,7 +190,7 @@
           ? "6-Inch High-Capacity Seamless Gutters"
           : "5-Inch Custom-Cut Seamless Gutters";
         outBody.textContent = isSixInch
-          ? "Steeper pitches, large roof valleys, and multi-story eaves shed heavy Memphis downpours fast—6-inch gutters with oversized downspouts prevent overshooting."
+          ? "Steeper pitches, large roof valleys, and multi-story eaves shed heavy Memphis downpours fast. 6-inch gutters with oversized downspouts prevent overshooting."
           : "For standard Mid-South rooflines, 5-inch seamless aluminum gutters fabricated on-site provide clean curb appeal and reliable drainage.";
         var list = [
           "Custom-formed on-site to match your exact fascia runs",
@@ -267,7 +262,7 @@
         } else if (trees === "heavy") {
           outKicker.textContent = "High-Canopy Mid-South Schedule";
           outTitle.textContent = "3x–4x Per Year (Spring, Summer, Late Fall)";
-          outBody.textContent = "Heavy oak, maple, sweetgum, and pine canopies in Memphis & Arlington fill open gutters quickly—especially during spring tassels and November leaf drop.";
+          outBody.textContent = "Heavy oak, maple, sweetgum, and pine canopies in Memphis & Arlington fill open gutters quickly, especially during spring tassels and November leaf drop.";
           setBullets([
             "Late Spring: Clear oak tassels, maple helicopters, and pollen",
             "Mid-Summer: Prep for intense Mid-South thunderstorm downpours",
@@ -315,7 +310,7 @@
           hardwood: {
             kicker: "Best All-Around Mid-South Match",
             title: "Black-on-Black 18-Mesh Aluminum Guard",
-            body: "Powder-coated expanded metal base with an 18-mesh aluminum screen—built to stop maple seeds, oak tassels, and heavy hardwood leaves.",
+            body: "Powder-coated expanded metal base with an 18-mesh aluminum screen, built to stop maple seeds, oak tassels, and heavy hardwood leaves.",
             bullets: [
               "Fits slate, shake, flat, tile, shingle, or metal roofs",
               "Blocks oak tassels, maple helicopters, and twigs",
@@ -358,7 +353,7 @@
         if (n === 0) {
           outKicker.textContent = "Check your roofline";
           outTitle.textContent = "Tap any signs you've noticed";
-          outBody.textContent = "Gutter flashing sits behind the gutter along the roof edge—damage often shows up on fascia paint or soffits first.";
+          outBody.textContent = "Gutter flashing sits behind the gutter along the roof edge. Damage often shows up on fascia paint or soffits first.";
           setBullets([
             "Closes the gap between roof decking and gutter back wall",
             "Stops capillary water creep from rotting wood fascia"
@@ -388,7 +383,6 @@
     update();
   });
 
-  // Active section highlight in sticky subnav
   var subnavLinks = Array.prototype.slice.call(document.querySelectorAll(".svc-subnav a[href^='#']:not(.svc-subnav-cta)"));
   if (subnavLinks.length && "IntersectionObserver" in window) {
     var obs = new IntersectionObserver(
