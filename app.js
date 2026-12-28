@@ -9,6 +9,9 @@
     navToggle.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      navToggle.setAttribute("aria-label", open ? "Close menu" : "Menu");
+      var lbl = navToggle.querySelector(".nav-toggle-label");
+      if (lbl) lbl.textContent = open ? "Close" : "Menu";
     });
     nav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function (e) {
@@ -16,6 +19,9 @@
         if (link.classList.contains("nav-dropdown-link") && window.matchMedia("(max-width: 980px)").matches) return;
         nav.classList.remove("open");
         navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "Menu");
+        var lbl = navToggle.querySelector(".nav-toggle-label");
+        if (lbl) lbl.textContent = "Menu";
       });
     });
   }
@@ -118,6 +124,9 @@
       if (!closedDropdown && nav && navToggle && mobileNav.matches && nav.classList.contains("open")) {
         nav.classList.remove("open");
         navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "Menu");
+        var lbl = navToggle.querySelector(".nav-toggle-label");
+        if (lbl) lbl.textContent = "Menu";
         navToggle.focus();
       }
     });
