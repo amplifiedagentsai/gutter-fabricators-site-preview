@@ -160,7 +160,7 @@
   var descEl = document.getElementById("wx-desc");
   var iconEl = document.getElementById("wx-icon");
   var daysEl = document.getElementById("wx-days");
-  var noteEl = document.getElementById("wx-note");
+  var noteEl = document.getElementById("wx-note-text") || document.getElementById("wx-note");
 
   function weatherKind(text) {
     var t = (text || "").toLowerCase();
@@ -231,7 +231,7 @@
           var dayPeriods = periods.filter(function (period) { return period.isDaytime; }).slice(0, 3);
           if (dayPeriods.length < 3) dayPeriods = periods.slice(0, 3);
           daysEl.innerHTML = dayPeriods.map(function (period) {
-            return '<div class="wx-day"><small>' + period.name + "</small><span>" + weatherIcon(period.shortForecast) + "</span><b>" + period.temperature + "°</b></div>";
+            return '<div class="wx-day"><small>' + period.name + "</small><span>" + weatherIcon(period.shortForecast) + "</span><b>" + period.temperature + "°</b><em>" + (period.shortForecast || "") + "</em></div>";
           }).join("");
         }
       });
