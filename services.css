@@ -1,0 +1,681 @@
+/* Service Pages & BNI Trust Badge Styles — Gutter Fabricators LLC */
+
+/* ---- Proud BNI Member Badge (shared across Homepage, About Us, Service Pages) ---- */
+.bni-trust-bar {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(12, 63, 136, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bni-badge-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(7, 38, 84, 0.08);
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.bni-badge-card:hover,
+.bni-badge-card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(7, 38, 84, 0.14);
+  border-color: var(--navy);
+}
+.bni-badge-card img {
+  width: 84px;
+  height: auto;
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+.bni-badge-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+.bni-badge-kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.bni-badge-title {
+  font-family: var(--display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--navy-deep);
+}
+.bni-badge-sub {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---- Service Page Quick-Jump Sub-Nav ---- */
+.svc-subnav {
+  position: sticky;
+  top: var(--header);
+  z-index: 30;
+  background: rgba(251, 250, 247, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.svc-subnav-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.svc-subnav-inner::-webkit-scrollbar { display: none; }
+.svc-subnav a {
+  white-space: nowrap;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--navy-deep);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.svc-subnav a:hover,
+.svc-subnav a.active {
+  background: var(--navy);
+  color: var(--white);
+}
+.svc-subnav-cta {
+  margin-left: auto;
+  background: var(--red) !important;
+  color: var(--white) !important;
+}
+.svc-subnav-cta:hover {
+  background: var(--red-dark) !important;
+}
+
+/* ---- Section Foundations ---- */
+.svc-band {
+  padding: 68px 0;
+}
+.svc-band-cream {
+  background: var(--cream);
+}
+.svc-band-navy {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+  color: var(--white);
+}
+.svc-band-navy h2,
+.svc-band-navy h3,
+.svc-band-navy p {
+  color: var(--white);
+}
+.svc-band-navy .eyebrow {
+  color: #fca5a5;
+}
+.svc-head {
+  max-width: 760px;
+  margin-bottom: 34px;
+}
+.svc-head.center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+.svc-head p {
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+.svc-band-navy .svc-head p {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* ---- Split Content + Photo Showcase ---- */
+.svc-split {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 44px;
+  align-items: center;
+}
+.svc-split.reverse .svc-split-media {
+  order: -1;
+}
+.svc-split-media figure {
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: var(--navy-deep);
+}
+.svc-split-media img {
+  width: 100%;
+  height: 100%;
+  max-height: 440px;
+  object-fit: cover;
+}
+.svc-split-media figcaption {
+  padding: 12px 16px;
+  background: var(--white);
+  font-size: 0.9rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+/* ---- Icon Feature Cards (No 01/02/03 numbers) ---- */
+.svc-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.svc-icon-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.svc-icon-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 24px;
+  box-shadow: 0 10px 26px rgba(7, 38, 84, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.svc-icon-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(7, 38, 84, 0.11);
+}
+.svc-band-navy .svc-icon-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+}
+.svc-icon-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(12, 63, 136, 0.1);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.svc-band-navy .svc-icon-badge {
+  background: rgba(208, 18, 26, 0.24);
+  color: #ffffff;
+}
+.svc-icon-badge svg {
+  width: 24px;
+  height: 24px;
+}
+.svc-icon-card h3 {
+  font-size: 1.48rem;
+  margin: 4px 0 0;
+  color: var(--navy-deep);
+}
+.svc-band-navy .svc-icon-card h3 {
+  color: var(--white);
+}
+.svc-icon-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+.svc-band-navy .svc-icon-card p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---- Visual Checklist ---- */
+.svc-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 24px;
+  display: grid;
+  gap: 12px;
+}
+.svc-checklist.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+}
+.svc-checklist li {
+  position: relative;
+  padding-left: 32px;
+  color: var(--ink);
+  font-size: 1rem;
+}
+.svc-checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--navy);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5'/%3E%3C/svg%3E");
+  background-size: 13px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.svc-band-navy .svc-checklist li {
+  color: rgba(255, 255, 255, 0.92);
+}
+.svc-band-navy .svc-checklist li::before {
+  background-color: var(--red);
+}
+
+/* ---- Interactive On-Page Tool Card ---- */
+.svc-tool-shell {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 34px;
+  box-shadow: 0 20px 50px rgba(7, 38, 84, 0.1);
+}
+.svc-tool-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: start;
+}
+.svc-tool-group {
+  margin-bottom: 22px;
+}
+.svc-tool-group:last-child {
+  margin-bottom: 0;
+}
+.svc-tool-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--navy-deep);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.svc-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.svc-chip {
+  appearance: none;
+  border: 1.5px solid #cbd5e1;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 9px 15px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: left;
+}
+.svc-chip:hover {
+  border-color: var(--navy);
+  background: #eff6ff;
+}
+.svc-chip.active,
+.svc-chip[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+  box-shadow: 0 6px 16px rgba(12, 63, 136, 0.22);
+}
+.svc-tool-result {
+  background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 100%);
+  color: var(--white);
+  border-radius: 16px;
+  padding: 26px;
+}
+.svc-tool-result .res-kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fca5a5;
+  margin: 0 0 6px;
+}
+.svc-tool-result h3 {
+  color: var(--white);
+  font-size: 1.75rem;
+  margin: 0 0 10px;
+}
+.svc-tool-result p {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.98rem;
+  margin: 0 0 14px;
+}
+.svc-tool-result ul {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.95rem;
+}
+.svc-tool-result ul li {
+  margin-bottom: 6px;
+}
+.svc-tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* ---- Interactive Tabs (Comparison / Options) ---- */
+.svc-tabs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.svc-tab-btn {
+  appearance: none;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  color: var(--navy-deep);
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.svc-tab-btn:hover {
+  border-color: var(--navy);
+}
+.svc-tab-btn[aria-selected="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+.svc-tab-panel {
+  display: none;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 12px 30px rgba(7, 38, 84, 0.08);
+}
+.svc-tab-panel.active {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  align-items: center;
+}
+.svc-tab-panel img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* ---- Real Project Photo Gallery ---- */
+.svc-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.svc-gallery figure {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 22px rgba(7, 38, 84, 0.07);
+}
+.svc-gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.svc-gallery figure:hover img {
+  transform: scale(1.03);
+}
+.svc-gallery figcaption {
+  padding: 11px 14px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---- Enlarged Cinema Video Frame (Gutter Helmet) ---- */
+.svc-video-showcase {
+  max-width: 980px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(6, 26, 56, 0.34);
+  border: 3px solid rgba(255, 255, 255, 0.18);
+  background: #000;
+}
+.svc-video-ratio {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+}
+.svc-video-ratio iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---- Official Badges Row (Gutter Helmet) ---- */
+.svc-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 28px;
+}
+.svc-badges-row img {
+  height: 82px;
+  width: auto;
+  object-fit: contain;
+  background: var(--white);
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+/* ---- Local Family-Owned Trust + BNI Band ---- */
+.svc-local-trust {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 34px;
+  box-shadow: 0 12px 34px rgba(7, 38, 84, 0.08);
+}
+.svc-local-trust-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---- Interactive FAQ Accordion ---- */
+.svc-faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 880px;
+}
+.svc-faq-item {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.svc-faq-item[open] {
+  border-color: var(--navy);
+  box-shadow: 0 10px 26px rgba(7, 38, 84, 0.08);
+}
+.svc-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 22px;
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: var(--navy-deep);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.svc-faq-item summary::-webkit-details-marker { display: none; }
+.svc-faq-item summary::after {
+  content: "+";
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--red);
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+.svc-faq-item[open] summary::after {
+  content: "−";
+}
+.svc-faq-answer {
+  padding: 0 22px 18px;
+  color: var(--muted);
+  font-size: 0.99rem;
+  border-top: 1px solid rgba(228, 221, 210, 0.6);
+  padding-top: 14px;
+}
+
+/* ---- Service Directory Cards (for Hub & Related Services) ---- */
+.svc-dir-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.svc-dir-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 28px rgba(7, 38, 84, 0.07);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.svc-dir-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(7, 38, 84, 0.13);
+}
+.svc-dir-card img {
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+}
+.svc-dir-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.svc-dir-body h3 {
+  font-size: 1.55rem;
+  margin: 0;
+  color: var(--navy-deep);
+}
+.svc-dir-body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+  flex: 1;
+}
+.svc-dir-body .text-link {
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--red);
+  text-decoration: none;
+}
+.svc-dir-body .text-link:hover {
+  text-decoration: underline;
+}
+
+/* ---- Mid-Page CTA Banner ---- */
+.svc-cta-banner {
+  background: linear-gradient(120deg, var(--navy-deep) 0%, var(--navy) 65%, #1652a8 100%);
+  color: var(--white);
+  border-radius: 20px;
+  padding: 36px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: 0 18px 42px rgba(7, 38, 84, 0.2);
+}
+.svc-cta-banner h2 {
+  color: var(--white);
+  margin: 0 0 6px;
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+}
+.svc-cta-banner p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 600px;
+}
+.svc-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 960px) {
+  .svc-split,
+  .svc-tool-grid,
+  .svc-local-trust,
+  .svc-tab-panel.active {
+    grid-template-columns: 1fr;
+  }
+  .svc-split.reverse .svc-split-media {
+    order: 0;
+  }
+  .svc-icon-grid,
+  .svc-gallery,
+  .svc-dir-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .svc-band { padding: 48px 0; }
+  .svc-icon-grid,
+  .svc-icon-grid.cols-2,
+  .svc-gallery,
+  .svc-dir-grid,
+  .svc-checklist.two-col {
+    grid-template-columns: 1fr;
+  }
+  .svc-tool-shell,
+  .svc-local-trust,
+  .svc-cta-banner {
+    padding: 24px 20px;
+  }
+  .bni-badge-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 16px;
+  }
+  .bni-badge-text {
+    text-align: center;
+  }
+}
